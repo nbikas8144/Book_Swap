@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add a new book for sale or exchange on BookSwap.">
+    <title>Add Book — BookSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header id="navbar" class="navbar"></header>
+
+    <!-- Add Book Form -->
+    <main class="page-content">
+        <div class="container">
+            <div class="form-card fade-in" style="max-width: 600px">
+                <div class="card">
+                    <h2>Add a Book 📖</h2>
+                    <p class="subtitle">List your book for sale or exchange</p>
+
+                    <form id="addBookForm">
+                        <div class="form-group">
+                            <label for="title">Book Title *</label>
+                            <input type="text" id="title" class="form-control" placeholder="e.g., The Great Gatsby" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="author">Author *</label>
+                            <input type="text" id="author" class="form-control" placeholder="e.g., F. Scott Fitzgerald" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="price">Price (₹) *</label>
+                            <input type="number" id="price" class="form-control" placeholder="e.g., 250" min="0" step="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Listing Type *</label>
+                            <select id="type" class="form-control" required>
+                                <option value="">Select type...</option>
+                                <option value="sell">💰 For Sale</option>
+                                <option value="exchange">🔄 For Exchange</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description (Optional)</label>
+                            <textarea id="description" class="form-control" placeholder="Describe the condition of the book, edition, etc."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%">
+                            Add Book
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/add-book.js"></script>
+</body>
+</html>

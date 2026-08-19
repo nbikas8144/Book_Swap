@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BookSwap Admin Dashboard — Manage users, books, and platform.">
+    <title>Admin Dashboard — BookSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="navbar" class="navbar"></header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="page-header fade-in">
+                <h1>🛡️ Admin Dashboard</h1>
+                <p>Platform overview and management</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div id="statsGrid" class="stats-grid fade-in">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Tabs: Users & Books -->
+            <div class="tabs fade-in" style="margin-top:var(--space-2xl)">
+                <button id="tabUsers" class="tab-btn active" onclick="switchAdminTab('users')">👥 Users</button>
+                <button id="tabBooks" class="tab-btn" onclick="switchAdminTab('books')">📚 Books</button>
+            </div>
+
+            <!-- Data Container -->
+            <div id="adminDataContainer" style="margin-top:var(--space-lg)">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View and manage your exchange requests on BookSwap.">
+    <title>Exchange Requests — BookSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header id="navbar" class="navbar"></header>
+
+    <!-- Exchange Requests Page -->
+    <main class="page-content">
+        <div class="container">
+            <div class="page-header fade-in">
+                <h1>Exchange Requests</h1>
+                <p>Manage incoming and outgoing exchange requests</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs fade-in">
+                <button id="tabIncoming" class="tab-btn active">📥 Incoming</button>
+                <button id="tabOutgoing" class="tab-btn">📤 Outgoing</button>
+            </div>
+
+            <!-- Requests Container -->
+            <div id="requestsContainer">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/exchange.js"></script>
+</body>
+</html>

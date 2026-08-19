@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BookSwap — Buy, sell, and exchange books with people around you.">
+    <title>BookSwap — Book Selling & Exchange Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="/frontend/tab_icon/📚 BookSwap.url" type="image/x-icon">
+</head>
+
+<body>
+    <header id="navbar" class="navbar"></header>
+
+    <main>
+        <section class="hero page-content">
+            <div class="hero-content">
+                <div class="hero-badge">📚 The #1 Book Exchange Platform</div>
+                <h1>Buy, Sell &amp;<br><span class="gradient-text">Exchange Books</span><br>With Ease</h1>
+                <p>Discover your next favorite book or give your old ones a new home. Connect with readers, swap
+                    stories, and save money.</p>
+                <div class="hero-actions" id="heroActions">
+                    <a href="books.html" class="btn btn-primary btn-lg">Browse Books</a>
+                    <a href="register.html" class="btn btn-secondary btn-lg">Get Started — It's Free</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="card feature-card">
+                        <div class="feature-icon">📖</div>
+                        <h3>List Your Books</h3>
+                        <p>Sellers can add books for sale or exchange in just a few clicks.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Discover Books</h3>
+                        <p>Buyers can browse and search books by title or author.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Exchange Easily</h3>
+                        <p>Send exchange requests and manage them with accept or reject.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Role-Based Access</h3>
+                        <p>Admin, Seller, and Buyer — each with their own dedicated portal.</p>
+                    </div>
+                </div>
+
+                <!-- Login Cards -->
+                <div id="loginCards" class="features-grid" style="margin-top: var(--space-2xl)">
+                    <a href="login-admin.html" class="card feature-card"
+                        style="border-top:3px solid var(--accent-pink)">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Admin Login</h3>
+                        <p>Manage users, books, and platform</p>
+                    </a>
+                    <a href="login-seller.html" class="card feature-card"
+                        style="border-top:3px solid var(--accent-teal)">
+                        <div class="feature-icon">🏪</div>
+                        <h3>Seller Login</h3>
+                        <p>List and manage your books</p>
+                    </a>
+                    <a href="login-buyer.html" class="card feature-card"
+                        style="border-top:3px solid var(--accent-blue)">
+                        <div class="feature-icon">🛒</div>
+                        <h3>Buyer Login</h3>
+                        <p>Browse and request books</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 BookSwap. Built with ❤️ for book lovers.</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNavbar('home');
+            // If logged in, update hero CTA and hide login cards
+            if (isLoggedIn()) {
+                const role = getUserRole();
+                const actions = document.getElementById('heroActions');
+                const loginCards = document.getElementById('loginCards');
+                if (loginCards) loginCards.style.display = 'none';
+
+                if (role === 'seller') {
+                    actions.innerHTML = '<a href="books.html" class="btn btn-primary btn-lg">Browse Books</a><a href="add-book.html" class="btn btn-secondary btn-lg">Add a Book</a>';
+                } else if (role === 'admin') {
+                    actions.innerHTML = '<a href="admin.html" class="btn btn-primary btn-lg">Admin Dashboard</a><a href="books.html" class="btn btn-secondary btn-lg">Browse Books</a>';
+                } else {
+                    actions.innerHTML = '<a href="books.html" class="btn btn-primary btn-lg">Browse Books</a>';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
